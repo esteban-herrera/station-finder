@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Station Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>body::before { content: "JavaScript is required to search stations."; display:block; padding:4rem 2rem; font-family:system-ui,sans-serif; }</style></noscript>
+</head>
+<body>
+
+  <header id="site-header">
+    <h1 id="site-title">Station Finder</h1>
+    <p id="site-tagline">Find your stream URL.</p>
+    <button id="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <section id="search-controls" aria-label="Search filters">
+      <label class="sr-only" for="search-input">Station name</label>
+      <input id="search-input" type="search" inputmode="search" placeholder="Station name…" autocomplete="off" spellcheck="false">
+
+      <label class="sr-only" for="genre-select">Genre</label>
+      <select id="genre-select">
+        <option value="">All genres</option>
+      </select>
+
+      <label class="sr-only" for="country-select">Country</label>
+      <select id="country-select">
+        <option value="">All countries</option>
+      </select>
+
+      <label class="sr-only" for="codec-select">Format</label>
+      <select id="codec-select">
+        <option value="">Any format</option>
+        <option value="MP3">MP3</option>
+        <option value="AAC">AAC</option>
+        <option value="AAC+">AAC+</option>
+        <option value="OGG">OGG</option>
+        <option value="OPUS">OPUS</option>
+        <option value="FLAC">FLAC</option>
+        <option value="WMA">WMA</option>
+      </select>
+
+      <label class="sr-only" for="bitrate-select">Minimum bitrate</label>
+      <select id="bitrate-select">
+        <option value="">Any bitrate</option>
+        <option value="32">32+ kbps</option>
+        <option value="64">64+ kbps</option>
+        <option value="96">96+ kbps</option>
+        <option value="128">128+ kbps</option>
+        <option value="192">192+ kbps</option>
+        <option value="256">256+ kbps</option>
+        <option value="320">320+ kbps</option>
+      </select>
+
+      <button id="search-btn" type="button">Search</button>
+    </section>
+
+    <div id="status-loading" hidden aria-live="polite" aria-atomic="true">
+      <span>Loading…</span>
+    </div>
+
+    <div id="status-empty" hidden aria-live="polite" aria-atomic="true">
+      <p>No stations found. Try adjusting your filters.</p>
+    </div>
+
+    <div id="status-error" hidden aria-live="assertive" aria-atomic="true">
+      <p id="error-message">Could not reach radio-browser.info. Check your connection.</p>
+      <button id="retry-btn" type="button">Retry</button>
+    </div>
+
+    <ol id="results-list" aria-label="Station results"></ol>
+
+    <nav id="pagination" aria-label="Pagination" hidden>
+      <button id="prev-btn" type="button" disabled>Previous</button>
+      <span id="page-indicator">Page 1</span>
+      <button id="next-btn" type="button">Next</button>
+    </nav>
+
+  </main>
+
+  <footer id="site-footer">
+    <p>Station data from <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></p>
+    <p>&copy; 2026 Esteban Herrera</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
